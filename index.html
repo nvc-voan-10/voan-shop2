@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Voan top-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-light: #FFE855;
+    --blue: #0A1628;
+    --blue-mid: #0E2044;
+    --blue-light: #132a5e;
+    --accent: #00C2FF;
+    --accent2: #7B4FFF;
+    --red: #FF4560;
+    --white: #F0F4FF;
+    --card-bg: rgba(14,32,68,0.85);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--blue);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(123,79,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 10% 80%, rgba(0,194,255,0.12) 0%, transparent 60%),
+      repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 60px,
+        rgba(255,215,0,0.015) 60px,
+        rgba(255,215,0,0.015) 61px
+      );
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 70px;
+    background: rgba(10,22,40,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,215,0,0.12);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    /* -webkit-background-clip: text; */
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(240,244,255,0.65);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    color: #0A1628 !important;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 800 !important;
+    -webkit-text-fill-color: #0A1628 !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .8; }
+    50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.35);
+    color: var(--gold);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    /* -webkit-background-clip: text; */
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(240,244,255,.65);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    color: #0A1628;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.3);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(255,215,0,0.5); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(0,194,255,0.07); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 40px;
+    padding: 24px 40px;
+    background: rgba(255,215,0,0.05);
+    border-top: 1px solid rgba(255,215,0,0.08);
+    border-bottom: 1px solid rgba(255,215,0,0.08);
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; }
+  .trust-icon { font-size: 1.5rem; }
+  .trust-text strong { display: block; font-size: .95rem; color: var(--gold); font-weight: 800; }
+  .trust-text span { font-size: .78rem; color: rgba(240,244,255,.5); }
+
+  /* ── SECTION ── */
+  section {
+    position: relative; z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-label {
+    font-size: .75rem; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .section-title span { color: var(--gold); }
+  .section-sub {
+    color: rgba(240,244,255,.55);
+    font-size: .95rem;
+    max-width: 500px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* ── TOPUP FORM CARD ── */
+  .topup-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .topup-info-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,215,0,0.12);
+    border-radius: var(--radius);
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+  .game-logo-box {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #1B4FFF, #7B4FFF);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 30px rgba(123,79,255,0.35);
+  }
+  .topup-info-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .topup-info-card p { font-size: .85rem; color: rgba(240,244,255,.5); margin-bottom: 22px; }
+  .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: .85rem; }
+  .info-row:last-child { border: none; }
+  .info-row span:first-child { color: rgba(240,244,255,.5); }
+  .info-row span:last-child { color: var(--gold); font-weight: 700; }
+
+  .topup-form-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,215,0,0.12);
+    border-radius: var(--radius);
+    padding: 36px;
+    backdrop-filter: blur(10px);
+  }
+  .form-group { margin-bottom: 22px; }
+  .form-group label {
+    display: block;
+    font-size: .8rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(240,244,255,.55);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: rgba(10,22,40,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: .95rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    /* -webkit-appearance: none; */
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+  }
+  .form-group select option { background: #0A1628; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ── DIAMOND PACKAGES ── */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .pkg {
+    background: rgba(10,22,40,0.7);
+    border: 2px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pkg:hover { border-color: rgba(255,215,0,0.4); transform: translateY(-2px); }
+  .pkg.active {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.06);
+    box-shadow: 0 0 20px rgba(255,215,0,0.15);
+  }
+  .pkg.popular::after {
+    content: 'HOT';
+    position: absolute;
+    top: 8px; right: -14px;
+    background: var(--red);
+    font-size: .6rem; font-weight: 900; letter-spacing: 1px;
+    padding: 3px 20px;
+    transform: rotate(35deg);
+    color: #fff;
+  }
+  .pkg-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .pkg-amount { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 900; color: var(--gold); margin-bottom: 4px; }
+  .pkg-price { font-size: .8rem; color: rgba(240,244,255,.5); }
+  .pkg-bonus { font-size: .68rem; color: var(--accent); font-weight: 700; margin-top: 4px; }
+
+  /* ── PAYMENT METHODS ── */
+  .pay-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .pay-btn {
+    background: rgba(10,22,40,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: 'Syne', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    color: rgba(240,244,255,.7);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pay-btn:hover, .pay-btn.active { border-color: var(--accent); color: var(--white); background: rgba(0,194,255,0.07); }
+
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 20px;
+  }
+  .total-row .label { font-size: .85rem; color: rgba(240,244,255,.5); }
+  .total-row .amount { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+
+  .btn-buy {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    color: #0A1628;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.25);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-buy:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(255,215,0,0.45); }
+
+  /* ── PRODUCTS GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 22px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,215,0,0.3);
+    box-shadow: 0 12px 40px rgba(255,215,0,0.1);
+  }
+  .product-img {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(14,32,68,0.9));
+  }
+  .product-body { padding: 18px; }
+  .product-tag {
+    font-size: .65rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .product-name { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .product-desc { font-size: .8rem; color: rgba(240,244,255,.5); margin-bottom: 14px; line-height: 1.5; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 900; color: var(--gold); }
+  .product-old { font-size: .75rem; color: rgba(240,244,255,.3); text-decoration: line-through; }
+  .btn-add {
+    background: rgba(255,215,0,0.12);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: .8rem;
+    padding: 8px 16px; border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-add:hover { background: rgba(255,215,0,0.22); }
+
+  /* ── HOW IT WORKS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap: 24px;
+  }
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform .2s;
+  }
+  .step-card:hover { transform: translateY(-4px); }
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem; font-weight: 900;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 20px rgba(123,79,255,0.4);
+  }
+  .step-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .step-card p { font-size: .82rem; color: rgba(240,244,255,.5); line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    gap: 20px;
+  }
+  .review-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
+  .review-text { font-size: .87rem; color: rgba(240,244,255,.7); line-height: 1.65; margin-bottom: 16px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .review-name { font-size: .85rem; font-weight: 700; }
+  .review-meta { font-size: .73rem; color: rgba(240,244,255,.4); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    background: rgba(10,22,40,0.95);
+    border-top: 1px solid rgba(255,215,0,0.08);
+    padding: 50px 40px 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem; font-weight: 900;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    /* -webkit-background-clip: text; */
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  footer p { font-size: .82rem; color: rgba(240,244,255,.35); margin-bottom: 6px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: linear-gradient(135deg, #1a3a1a, #0d220d);
+    border: 1px solid #2e6b2e;
+    color: #7ef07e;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .9rem;
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.15), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media(max-width:768px) {
+    .topup-wrapper { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .packages-grid { grid-template-columns: repeat(3,1fr); }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"> Voan Shop</div>
+  <ul class="nav-links">
+    <li><a href="#topup">Top Up</a></li>
+    <li><a href="#shop">Item Shop</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#topup" class="nav-cta">Buy Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:2">
+    <div class="hero-badge">⚡ Instant Delivery · 24/7 Service</div>
+    <h1>Diamond thu thu<br/><span>Top up 1 dg free kiss</span></h1>
+    <p class="hero-sub">The fastest, cheapest, and most trusted Mobile Legends diamonds top-up. Delivered to your account in seconds.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('topup').scrollIntoView({behavior:'smooth'})">💎 Top Up Now</button>
+      <button class="btn-secondary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Browse Item Shop</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <div class="trust-icon">⚡</div>
+    <div class="trust-text">
+      <strong>Instant Delivery</strong>
+      <span>Diamonds in &lt; 30 seconds</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🔒</div>
+    <div class="trust-text">
+      <strong>100% Safe</strong>
+      <span>Official Moonton partner</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">💰</div>
+    <div class="trust-text">
+      <strong>Best Price</strong>
+      <span>Up to 30% cheaper</span>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🌍</div>
+    <div class="trust-text">
+      <strong>1M+ Players</strong>
+      <span>Trusted worldwide</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOP-UP SECTION -->
+<section id="topup">
+  <div class="section-label">💎 Diamond Top Up</div>
+  <div class="section-title">Choose Your <span>Package</span></div>
+  <p class="section-sub">Select your server, enter your Player ID, pick a diamond pack and pay instantly.</p>
+
+  <div class="topup-wrapper">
+    <!-- INFO CARD -->
+    <div class="topup-info-card">
+      <div class="game-logo-box">⚔️</div>
+      <h3>Mobile Legends: Bang Bang</h3>
+      <p>Official diamond top-up service</p>
+      <div class="info-row"><span>Server</span><span>Global / SEA / EU</span></div>
+      <div class="info-row"><span>Delivery</span><span>Instant (≤30s)</span></div>
+      <div class="info-row"><span>Min. Purchase</span><span>$1.00</span></div>
+      <div class="info-row"><span>Payment Methods</span><span>10+ Options</span></div>
+      <div class="info-row"><span>Support</span><span>24 / 7 Live Chat</span></div>
+      <div class="info-row"><span>Status</span><span style="color:#7ef07e">🟢 All Systems Normal</span></div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="topup-form-card">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Player ID</label>
+          <input type="text" id="playerId" placeholder="e.g. 123456789" />
+        </div>
+        <div class="form-group">
+          <label>Zone / Server ID</label>
+          <input type="text" id="zoneId" placeholder="e.g. 1234" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Select Diamond Package</label>
+        <div class="packages-grid" id="packagesGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="pay-grid" id="payGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <div class="total-row">
+        <span class="label">Total to Pay</span>
+        <span class="amount" id="totalAmount">$0.00</span>
+      </div>
+
+      <button class="btn-buy" onclick="handleBuy()">⚡ BUY NOW</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ITEM SHOP -->
+<section id="shop">
+  <div class="section-label">🛒 Item Shop</div>
+  <div class="section-title">Exclusive <span>Game Items</span></div>
+  <p class="section-sub">Skins, emotes, effects and battle passes — all at unbeatable prices.</p>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">📋 Process</div>
+  <div class="section-title">How It <span>Works</span></div>
+  <p class="section-sub">Getting your diamonds is as easy as 1-2-3.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Enter Your ID</h4>
+      <p>Type in your MLBB Player ID and Zone ID from your in-game profile.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Pick a Package</h4>
+      <p>Choose from our range of diamond bundles — from 86 to 9,999 diamonds.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Pay Securely</h4>
+      <p>Complete checkout with your preferred payment method via encrypted gateway.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>Get Diamonds ⚡</h4>
+      <p>Diamonds are credited to your account within 30 seconds — no login required.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label">⭐ Testimonials</div>
+  <div class="section-title">What Players <span>Say</span></div>
+  <p class="section-sub">Over a million happy players and counting.</p>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚡ DiamondRush</div>
+  <p>The most trusted Mobile Legends top-up platform.</p>
+  <p style="margin-top:18px">© 2026 DiamondRush · Not affiliated with Moonton · All trademarks belong to their respective owners.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── DATA ── */
+const packages = [
+  { gems: 86,   bonus: '',       price: 1.49,  popular: false },
+  { gems: 172,  bonus: '',       price: 2.79,  popular: false },
+  { gems: 257,  bonus: '',       price: 3.99,  popular: false },
+  { gems: 344,  bonus: '+5%',    price: 5.29,  popular: false },
+  { gems: 514,  bonus: '+8%',    price: 7.99,  popular: true  },
+  { gems: 706,  bonus: '+10%',   price: 10.99, popular: false },
+  { gems: 1,    label:'Weekly Pass', bonus:'', price: 2.99, popular: false, icon: '🎫' },
+  { gems: 2195, bonus: '+15%',   price: 29.99, popular: false },
+  { gems: 4390, bonus: '+20%',   price: 54.99, popular: false },
+  { gems: 9999, bonus: '+30%',   price: 99.99, popular: false },
+];
+
+const payMethods = [
+  { icon: '💳', label: 'Credit Card' },
+  { icon: '📱', label: 'GCash' },
+  { icon: '🏦', label: 'Bank Transfer' },
+  { icon: '🎁', label: 'Gift Card' },
+  { icon: '💵', label: 'PayPal' },
+  { icon: '🪙', label: 'Crypto' },
+];
+
+const products = [
+  { tag: 'Epic Skin', name: 'Cyclops — Cosmic', desc: 'Legendary galaxy-themed skin with custom recall and effects.', price: 12.99, old: 18.99, icon: '🌌', bg: 'linear-gradient(135deg,#1a1a4e,#4b0082)' },
+  { tag: 'Hero', name: 'Fanny — Aerial Ace', desc: 'Master the cables and dominate every jungle skirmish.', price: 8.99, old: null, icon: '⚡', bg: 'linear-gradient(135deg,#1a3a4e,#004b82)' },
+  { tag: 'Battle Pass', name: 'Season 38 Pass', desc: 'Unlock 100+ rewards, skins, and exclusive emotes.', price: 9.99, old: null, icon: '🎖️', bg: 'linear-gradient(135deg,#4e1a1a,#820030)' },
+  { tag: 'Special Skin', name: 'Gusion — Phantom', desc: 'A dark phantom skin with glowing purple particle effects.', price: 7.49, old: 9.99, icon: '👻', bg: 'linear-gradient(135deg,#2a1a4e,#5000a0)' },
+  { tag: 'Elite Skin', name: 'Layla — Lightbringer', desc: 'Radiant golden futuristic skin with new voiceover.', price: 4.99, old: null, icon: '✨', bg: 'linear-gradient(135deg,#3a2e00,#806200)' },
+  { tag: 'Bundle', name: 'Starter Bundle', desc: 'Includes 3 heroes, 2 skins, and 500 diamonds.', price: 19.99, old: 32.99, icon: '📦', bg: 'linear-gradient(135deg,#0a2e1a,#005c35)' },
+  { tag: 'Emote', name: 'Victory Dance Pack', desc: '5 exclusive emotes + avatar border combo.', price: 3.99, old: null, icon: '💃', bg: 'linear-gradient(135deg,#2e0a3a,#6c0080)' },
+  { tag: 'Rare Skin', name: 'Ling — Shadow Blade', desc: 'Swift assassin skin with midnight blade effects.', price: 6.99, old: 8.99, icon: '🗡️', bg: 'linear-gradient(135deg,#0a1a2e,#003060)' },
+];
+
+const reviews = [
+  { text: 'Fastest top-up I have ever used! Diamonds hit my account before I even closed the payment page. Absolutely insane speed.', name: 'Aiden K.', meta: 'Mythical Glory · PH', stars: 5, icon: '🦁', color: '#1a3040' },
+  { text: 'Prices are genuinely cheaper than the official store. Saved about 25% on my monthly top-up. Will keep coming back.', name: 'Priya S.', meta: 'Legend · IN', stars: 5, icon: '🦊', color: '#3a1a30' },
+  { text: 'Support helped me recover a wrong-ID purchase within 10 minutes. Exceptional customer care!', name: 'Marcos R.', meta: 'Epic · BR', stars: 5, icon: '🐺', color: '#1a3020' },
+  { text: 'The weekly pass deal is insane value. Getting double diamonds for 30 days changed my gameplay completely.', name: 'Ji-ho L.', meta: 'Grandmaster · KR', stars: 5, icon: '🐉', color: '#1a1a40' },
+  { text: 'Clean UI, no annoying popups, smooth payment. This is how a top-up site should work.', name: 'Fatima A.', meta: 'Elite · MY', stars: 5, icon: '🦅', color: '#302a10' },
+  { text: 'Used it for my whole squad. Bulk top-up worked flawlessly. Highly recommend for any team.', name: 'Tyler M.', meta: 'Warrior · US', stars: 5, icon: '🦈', color: '#10302a' },
+];
+
+/* ── STATE ── */
+let selectedPkg = null;
+let selectedPay = null;
+
+/* ── RENDER PACKAGES ── */
+function renderPackages() {
+  const grid = document.getElementById('packagesGrid');
+  grid.innerHTML = packages.map((p, i) => `
+    <div class="pkg ${p.popular ? 'popular' : ''}" onclick="selectPkg(${i})" id="pkg_${i}">
+      <div class="pkg-icon">${p.icon || '💎'}</div>
+      <div class="pkg-amount">${p.label || p.gems + (p.gems > 1 ? ' 💎' : '')}</div>
+      <div class="pkg-price">$${p.price.toFixed(2)}</div>
+      ${p.bonus ? `<div class="pkg-bonus">+Bonus ${p.bonus}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function selectPkg(i) {
+  selectedPkg = i;
+  document.querySelectorAll('.pkg').forEach(el => el.classList.remove('active'));
+  document.getElementById(`pkg_${i}`).classList.add('active');
+  updateTotal();
+}
+
+/* ── RENDER PAYMENTS ── */
+function renderPayments() {
+  const grid = document.getElementById('payGrid');
+  grid.innerHTML = payMethods.map((p, i) => `
+    <button class="pay-btn" onclick="selectPay(${i})" id="pay_${i}">
+      ${p.icon} ${p.label}
+    </button>
+  `).join('');
+}
+
+function selectPay(i) {
+  selectedPay = i;
+  document.querySelectorAll('.pay-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(`pay_${i}`).classList.add('active');
+}
+
+/* ── TOTAL ── */
+function updateTotal() {
+  const el = document.getElementById('totalAmount');
+  if (selectedPkg !== null) {
+    el.textContent = '$' + packages[selectedPkg].price.toFixed(2);
+  } else {
+    el.textContent = '$0.00';
+  }
+}
+
+/* ── BUY ── */
+function handleBuy() {
+  const id = document.getElementById('playerId').value.trim();
+  const zone = document.getElementById('zoneId').value.trim();
+  if (!id || !zone) { showToast('⚠️ Please enter your Player ID and Zone ID'); return; }
+  if (selectedPkg === null) { showToast('⚠️ Please select a diamond package'); return; }
+  if (selectedPay === null) { showToast('⚠️ Please choose a payment method'); return; }
+  showToast(`✅ Order placed! ${packages[selectedPkg].label || packages[selectedPkg].gems + ' diamonds'} → Account ${id}:${zone}`);
+}
+
+/* ── PRODUCTS ── */
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <div class="product-img" style="background:${p.bg}">
+        <span style="position:relative;z-index:2">${p.icon}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">${p.tag}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">$${p.price.toFixed(2)}</div>
+            ${p.old ? `<div class="product-old">$${p.old.toFixed(2)}</div>` : ''}
+          </div>
+          <button class="btn-add" onclick="showToast('🛒 ${p.name} added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── REVIEWS ── */
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.stars)}</div>
+      <div class="review-text">${r.text}</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background:${r.color}">${r.icon}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-meta">${r.meta}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ── INIT ── */
+renderPackages();
+renderPayments();
+renderProducts();
+renderReviews();
+</script>
+</body>
+</html>

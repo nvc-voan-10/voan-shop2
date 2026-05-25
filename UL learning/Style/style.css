@@ -1,0 +1,43 @@
+.container{
+background-color: rgb(135, 130, 130);
+height: 90px;
+margin: 10px;
+}
+img{
+    width: 75px;
+    height: 60px;
+
+}
+.row{
+align-self: auto;
+}
+.col-lg-3{
+    display: flex;
+    align-items: center;
+    
+}
+
+ul{
+    list-style-type: none;
+    display: flex;
+    padding: 10px;
+    margin: 10px;
+    justify-content: flex-end;
+}
+li{
+    padding: 10px;
+    margin: 10px;
+}
+a{
+    text-decoration: none;
+}
+a:hover{
+    background-color: azure;
+    width: 100%;
+    border-radius: 5px;
+    height: 30px;
+    padding: 10px;
+}
+h1{
+    text-align: center;
+}

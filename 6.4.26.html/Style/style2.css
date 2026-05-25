@@ -1,0 +1,70 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f0f2f5;
+}
+.logo{
+    text-align:center;
+    font-size:48px;
+    color:#1877f2;
+    font-weight:bold;
+    margin-top:20px;
+}
+/* makup style in class .container */
+.container{
+    width:420px;
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.title{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+.subtitle{
+    text-align:center;
+    color:gray;
+    margin-bottom:15px;
+}
+.row{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+input, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+.gender{
+    display:flex;
+    gap:10px;
+    margin:10px 0;
+}
+.gender label{
+    border:1px solid #ccc;
+    padding:8px;
+    border-radius:5px;
+    flex:1;
+}
+.signup{
+    background:#00a400;
+    color:white;
+    border:none;
+    padding:12px;
+    width:60%;
+    margin:15px auto;
+    display:block;
+    border-radius:6px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.login{
+    text-align:center;
+    color:#1877f2;
+}

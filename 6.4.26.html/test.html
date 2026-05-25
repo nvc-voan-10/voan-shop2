@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Score Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+    .calculator h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .calculator input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .calculator button {
+      width: 100%;
+      padding: 10px;
+      background: #1877f2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .calculator button:hover {
+      background: #145db2;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #e9f0fb;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Score Calculator</h2>
+    <input type="number" id="cpp" placeholder="Enter C++ score">
+    <input type="number" id="html" placeholder="Enter HTML score">
+    <input type="number" id="ms" placeholder="Enter MS score">
+    <button onclick="calculateTotal()">Calculate Total</button>
+    <div class="result" id="totalBox">Total: 0</div>
+  </div>
+
+  <script>
+    function calculateTotal() {
+      let cpp = parseFloat(document.getElementById("cpp").value)  0;
+      let html = parseFloat(document.getElementById("html").value)  0;
+      let ms = parseFloat(document.getElementById("ms").value) || 0;
+
+      let total = cpp + html + ms;
+      document.getElementById("totalBox").innerText = "Total: " + total;
+    }
+  </script>
+</body>
+</html>
